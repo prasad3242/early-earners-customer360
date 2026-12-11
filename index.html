@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Customer 360 project: ICICI Bank Early Earners – Rahul's financial journey.">
+<title>Early Earners | Customer 360 Experience</title>
+<style>
+:root{--navy:#071b43;--blue:#123b83;--blue2:#1d58b7;--gold:#f5b83d;--cream:#fff9ed;--ink:#14213d;--muted:#66738b;--line:#e7ebf2;--green:#16865b;--shadow:0 18px 50px rgba(8,28,67,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7fc;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:20;background:rgba(7,27,67,.96);backdrop-filter:blur(12px);color:white;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.brandmark{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand small{display:block;color:#c7d6f2;font-size:10px;letter-spacing:1.6px;font-weight:600}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{border:0;background:transparent;color:#dce7fb;padding:9px 12px;border-radius:10px;font-size:13px}.nav button:hover,.nav button.active{background:#ffffff20;color:white}.hero{background:radial-gradient(circle at 85% 15%,#2759a4 0,transparent 34%),linear-gradient(120deg,#061638,#123b83 70%,#0a285c);color:white;padding:76px 6% 64px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-100px;bottom:-260px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;position:relative;z-index:1}.eyebrow{color:#ffd77c;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,5.4vw,68px);line-height:1.02;margin:15px 0}.hero h1 span{color:#ffd16b}.hero p{max-width:650px;color:#dce7fb;line-height:1.75;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;transition:.25s;display:inline-flex;align-items:center;gap:8px}.btn:hover{transform:translateY(-3px);filter:brightness(1.04)}.primary{background:var(--gold);color:#182849}.secondary{background:#ffffff18;color:white;border:1px solid #ffffff45}.hero-card{background:linear-gradient(145deg,#ffffff20,#ffffff08);border:1px solid #ffffff35;border-radius:24px;padding:25px;box-shadow:0 25px 60px #0003;transform:rotate(2deg);animation:float 5s ease-in-out infinite}.avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#ffe3a0,#f5b83d);display:grid;place-items:center;font-size:38px;margin-bottom:16px}.hero-card .amount{font-size:34px;font-weight:900;margin:8px 0}.hero-card .muted{color:#d2def4;font-size:13px}.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff35;border-radius:99px;padding:6px 10px;font-size:11px;color:#fff;margin:3px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-10px) rotate(0)}}
+main{max-width:1180px;margin:auto;padding:36px 22px 80px}.section{margin:35px 0 54px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.kicker{font-size:11px;color:var(--blue2);font-weight:900;text-transform:uppercase;letter-spacing:1.7px}.section h2{font-size:clamp(25px,3vw,36px);margin:7px 0;color:var(--navy)}.sub{color:var(--muted);line-height:1.65;max-width:720px;margin:0}.grid{display:grid;gap:16px}.grid-4{grid-template-columns:repeat(4,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 7px 25px rgba(13,37,79,.045);transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.metric{font-size:27px;font-weight:900;color:var(--navy);margin:6px 0}.label{font-size:12px;color:var(--muted)}.icon{font-size:25px;margin-bottom:12px}.profile{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}.profile-main{background:linear-gradient(145deg,#0a2454,#174b9b);color:white;border-radius:20px;padding:26px;position:relative;overflow:hidden}.profile-main:after{content:"R";position:absolute;font-size:220px;font-weight:900;color:#ffffff0c;right:4px;bottom:-65px}.profile-main h3{font-size:28px;margin:8px 0}.profile-main p{color:#d8e5fb;line-height:1.6}.profile-main .avatar{width:90px;height:90px}.details{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.detail{background:#f6f8fc;border-radius:12px;padding:13px}.detail b{display:block;font-size:14px}.detail span{font-size:11px;color:var(--muted)}.tag{display:inline-block;background:#edf3ff;color:#174b9b;padding:6px 9px;border-radius:99px;font-size:11px;font-weight:800;margin:3px 3px 0 0}
+.simulator{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control{margin:20px 0}.control-top{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}.control output{color:var(--blue2);font-weight:900}.range{width:100%;accent-color:var(--blue2);margin-top:12px}.budget-total{font-size:34px;font-weight:900;color:var(--navy)}.bar{height:13px;background:#edf0f6;border-radius:99px;overflow:hidden;display:flex;margin:18px 0 10px}.bar span{height:100%;transition:width .4s}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.goal{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.goal:last-child{border:0}.goal strong{color:var(--green)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.milestone{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;position:relative}.milestone:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #fff1d4;margin-bottom:15px}.milestone h3{margin:0 0 7px;color:var(--navy)}.milestone p{font-size:12px;color:var(--muted);line-height:1.6}.age{font-size:11px;font-weight:900;color:var(--blue2);letter-spacing:1px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;min-height:220px;transition:.25s}.product:hover{border-color:#a9c5f4;transform:translateY(-4px)}.product .picon{font-size:28px}.product h3{font-size:16px;margin:12px 0 7px}.product p{font-size:12px;line-height:1.6;color:var(--muted);flex:1}.product button{border:0;background:#edf3ff;color:#16488e;border-radius:9px;padding:9px;font-weight:800;font-size:12px}.product button:hover{background:#dce9ff}.priority{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--green);font-weight:900}
+.chatbox{background:#f0f4fb;border-radius:18px;padding:18px;min-height:260px}.bubble{padding:12px 15px;border-radius:15px;margin:10px 0;max-width:85%;font-size:13px;line-height:1.55;animation:fade .3s}.bank{background:white;border:1px solid var(--line);border-top-left-radius:4px}.customer{background:#174b9b;color:white;margin-left:auto;border-top-right-radius:4px}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.chat-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.chat-controls button{border:1px solid #d7e1f1;background:white;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;color:var(--navy)}.chat-controls button:hover{background:#e8f0ff}
+.footer{background:var(--navy);color:white;padding:35px 6%;text-align:center}.footer p{color:#c6d5ef;font-size:12px;line-height:1.7}.notice{background:#fff7e6;border:1px solid #f5dfad;border-radius:13px;padding:14px 16px;color:#72531b;font-size:12px;line-height:1.6;margin-top:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#102c60;color:white;padding:12px 18px;border-radius:12px;transition:.3s;z-index:50;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero-inner,.profile,.simulator{grid-template-columns:1fr}.grid-4,.products{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.nav{display:none}.hero{padding-top:52px}}
+@media(max-width:520px){.grid-4,.grid-3,.grid-2,.products,.timeline,.details{grid-template-columns:1fr 1fr}.hero-card{max-width:360px}.section-head{display:block}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">i</div><div>ICICI BANK<small>EARLY EARNERS • CUSTOMER 360</small></div></div>
+  <nav class="nav">
+    <button class="active" data-go="overview">Overview</button><button data-go="profile">Rahul's Profile</button><button data-go="simulator">Money Planner</button><button data-go="journey">Life Journey</button><button data-go="products">Banking Solutions</button><button data-go="conversation">PO Interaction</button>
+  </nav>
+</header>
+<section class="hero" id="overview">
+ <div class="hero-inner">
+  <div><div class="eyebrow">Customer 360° • Early Career Segment</div><h1>Every first salary<br>starts a <span>future.</span></h1>
+   <p>Meet Rahul, a 23-year-old software engineer beginning his financial journey. Explore his goals, understand his needs and discover how a relationship-led banking approach can support each milestone.</p>
+   <div class="hero-actions"><button class="btn primary" onclick="go('profile')">Explore Rahul's profile →</button><button class="btn secondary" onclick="go('simulator')">Try money planner</button></div>
+  </div>
+  <div class="hero-card"><div class="avatar">👨🏻‍💻</div><span class="pill">EARLY EARNER</span><span class="pill">AGE 23</span><h2>Rahul Sharma</h2><div class="muted">Software Engineer · Bengaluru</div><div class="amount">₹35,000</div><div class="muted">Monthly take-home income (story assumption)</div></div>
+ </div>
+</section>
+<main>
+<section class="section">
+ <div class="section-head"><div><div class="kicker">01 / At a glance</div><h2>Rahul's starting point</h2><p class="sub">A young professional with a regular salary, growing independence and clear financial ambitions.</p></div></div>
+ <div class="grid grid-4">
+  <div class="card"><div class="icon">💼</div><div class="label">Monthly income</div><div class="metric">₹35,000</div><div class="label">₹4.2 lakh annually</div></div>
+  <div class="card"><div class="icon">🎯</div><div class="label">Monthly savings goal</div><div class="metric">₹5,000</div><div class="label">Build a consistent habit</div></div>
+  <div class="card"><div class="icon">🏙️</div><div class="label">Location</div><div class="metric">Bengaluru</div><div class="label">Private IT company</div></div>
+  <div class="card"><div class="icon">🚀</div><div class="label">Life stage</div><div class="metric">First job</div><div class="label">Financially independent</div></div>
+ </div>
+</section>
+<section class="section" id="profile">
+ <div class="section-head"><div><div class="kicker">02 / Customer 360°</div><h2>Know the person, not just the account.</h2><p class="sub">A good relationship manager understands the customer's profile, behaviour and aspirations before suggesting a solution.</p></div></div>
+ <div class="profile">
+  <div class="profile-main"><div class="avatar">👨🏻‍💻</div><span class="pill">CUSTOMER PERSONA</span><h3>Rahul, 23</h3><p>Recently joined an IT company as a software engineer. He wants to enjoy his first salary while learning to save, invest and plan responsibly.</p><span class="pill">Digital-first</span><span class="pill">New to investing</span><span class="pill">Goal-oriented</span></div>
+  <div class="card"><div class="kicker">Demographics</div><div class="details" style="margin-top:14px">
+   <div class="detail"><span>Occupation</span><b>Software Engineer</b></div><div class="detail"><span>Age</span><b>23 years</b></div><div class="detail"><span>Annual income</span><b>₹4.2 lakh</b></div><div class="detail"><span>Employment</span><b>Salaried · Private IT</b></div><div class="detail"><span>Marital status</span><b>Unmarried</b></div><div class="detail"><span>Location</span><b>Bengaluru</b></div>
+  </div><div class="kicker" style="margin-top:22px">Psychographics</div><p style="font-size:13px;line-height:1.8;color:var(--muted)">Lifestyle: shopping, travel, eating out and digital payments.<br>Aspirations: bike, future home, support parents and independence.<br>Behaviour: monthly salary, new saver, prefers mobile banking.</p></div>
+ </div>
+ <div class="grid grid-3" style="margin-top:16px"><div class="card"><div class="icon">🌟</div><b>Aspirations</b><p class="label">Buy a bike · Save for a home · Support parents</p></div><div class="card"><div class="icon">⚠️</div><b>Challenges</b><p class="label">Limited savings experience · No credit history · Unexpected expenses</p></div><div class="card"><div class="icon">📱</div><b>Preferences</b><p class="label">UPI · Mobile banking · Simple guidance · Flexible saving</p></div></div>
+</section>
+<section class="section" id="simulator">
+ <div class="section-head"><div><div class="kicker">03 / Try it yourself</div><h2>Rahul's monthly money planner</h2><p class="sub">Move the sliders to explore how income and spending choices change the amount left for goals. Values are illustrative, not Rahul's verified expenses.</p></div></div>
+ <div class="simulator">
+  <div class="card">
+   <div class="control"><div class="control-top"><label for="income">Monthly income</label><output id="incomeOut">₹35,000</output></div><input class="range" id="income" type="range" min="20000" max="100000" step="1000" value="35000"></div>
+   <div class="control"><div class="control-top"><label for="essentials">Essentials (rent, food, travel)</label><output id="essOut">₹20,000</output></div><input class="range" id="essentials" type="range" min="5000" max="60000" step="500" value="20000"></div>
+   <div class="control"><div class="control-top"><label for="lifestyle">Lifestyle & shopping</label><output id="lifeOut">₹7,000</output></div><input class="range" id="lifestyle" type="range" min="0" max="30000" step="500" value="7000"></div>
+   <div class="control"><div class="control-top"><label for="other">Other expenses</label><output id="otherOut">₹3,000</output></div><input class="range" id="other" type="range" min="0" max="20000" step="500" value="3000"></div>
+   <button class="btn primary" onclick="resetPlan()">↺ Reset example</button>
+  </div>
+  <div class="card"><div class="label">Estimated money remaining</div><div class="budget-total" id="remaining">₹5,000</div><div id="status" class="tag">On track with ₹5,000 savings goal</div>
+   <div class="bar"><span id="essBar" style="width:57%;background:#1d58b7"></span><span id="lifeBar" style="width:20%;background:#f5b83d"></span><span id="otherBar" style="width:9%;background:#e58b70"></span><span id="saveBar" style="width:14%;background:#16865b"></span></div>
+   <div class="legend"><span><i class="dot" style="background:#1d58b7"></i>Essentials</span><span><i class="dot" style="background:#f5b83d"></i>Lifestyle</span><span><i class="dot" style="background:#e58b70"></i>Other</span><span><i class="dot" style="background:#16865b"></i>Remaining</span></div>
+   <div style="margin-top:24px"><div class="goal"><span>Emergency fund</span><strong>First priority</strong></div><div class="goal"><span>Bike savings</span><strong>Short-term goal</strong></div><div class="goal"><span>Home & long-term goals</span><strong>Future planning</strong></div></div>
+   <p class="label" id="plannerMessage" style="line-height:1.6;margin-top:16px">Your plan leaves ₹5,000, matching Rahul's stated monthly savings target.</p>
+  </div>
+ </div>
+</section>
+<section class="section" id="journey">
+ <div class="section-head"><div><div class="kicker">04 / The road ahead</div><h2>From first salary to future security</h2><p class="sub">An illustrative life-stage journey. Actual goals and timelines should be based on Rahul's choices and affordability.</p></div></div>
+ <div class="timeline">
+  <div class="milestone"><div class="age">AGE 23 · NOW</div><h3>First salary</h3><p>Set up salary banking, track expenses and begin an emergency savings habit.</p><span class="tag">Start smart</span></div>
+  <div class="milestone"><div class="age">AGE 25–27</div><h3>Build & save</h3><p>Grow emergency reserves and save towards a bike without over-stretching monthly cash flow.</p><span class="tag">Build discipline</span></div>
+  <div class="milestone"><div class="age">AGE 28–30</div><h3>Bigger goals</h3><p>Review career, family and home goals; explore suitable financing only when affordable.</p><span class="tag">Plan ahead</span></div>
+  <div class="milestone"><div class="age">AGE 31–35</div><h3>Future security</h3><p>Review protection needs, long-term investments and family financial priorities.</p><span class="tag">Grow with care</span></div>
+ </div>
+</section>
+<section class="section" id="products">
+ <div class="section-head"><div><div class="kicker">05 / Solutions, not sales</div><h2>Banking solutions for Rahul</h2><p class="sub">Explore possible solutions based on the needs in the story. Availability, features, fees and eligibility must be checked against current bank terms.</p></div></div>
+ <div class="products">
+  <div class="product"><div class="picon">💳</div><div class="priority">Priority 01 · Everyday banking</div><h3>Salary Account</h3><p>Receive monthly salary and manage everyday banking. Confirm employer tie-up and account eligibility.</p><button onclick="showProduct('Salary Account','A salary account can help Rahul receive salary and manage regular banking. Confirm employer arrangement, account terms and benefits.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">📲</div><div class="priority">Priority 02 · Convenience</div><h3>Debit Card, UPI & iMobile</h3><p>Support everyday payments, transfers, bill payments and mobile-first account access.</p><button onclick="showProduct('Digital banking','Digital banking tools can help Rahul view transactions, pay bills and make transfers. Use official bank channels and protect credentials.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">🐷</div><div class="priority">Priority 03 · Saving habit</div><h3>RD / iWish / FD</h3><p>Explore recurring or goal-based savings for planned purchases; consider an FD for suitable surplus funds.</p><button onclick="showProduct('Savings options','A recurring deposit or goal-based savings option may support regular saving. Compare flexibility, tenure, rates and premature withdrawal conditions.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">🛡️</div><div class="priority">Priority 04 · Protection</div><h3>Insurance</h3><p>Review health and other protection needs based on existing cover, dependants and affordability.</p><button onclick="showProduct('Insurance','First understand Rahul’s existing employer and personal cover, dependants and protection gaps. Explain exclusions, waiting periods and premiums clearly.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">📈</div><div class="priority">Priority 05 · Long term</div><h3>Mutual Funds / SIP</h3><p>After emergency savings, explain market risk, time horizon and suitability before investing.</p><button onclick="showProduct('Mutual Funds / SIP','A SIP is a way to invest periodically in a mutual fund; returns are not guaranteed. Assess goals, risk tolerance, costs and time horizon first.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">💰</div><div class="priority">Priority 06 · Credit building</div><h3>Credit Card</h3><p>Consider only if eligible and able to pay the full bill on time; avoid borrowing for lifestyle spending.</p><button onclick="showProduct('Credit Card','A credit card may help establish repayment history when used carefully. Check eligibility, fees, interest and always pay the full statement balance by the due date.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">🏍️</div><div class="priority">Priority 07 · Planned borrowing</div><h3>Two-Wheeler Loan</h3><p>When ready, compare down payment, EMI, total interest and repayment capacity.</p><button onclick="showProduct('Two-Wheeler Loan','A two-wheeler loan may help finance a bike, subject to eligibility. Compare total cost, down payment, EMI and loan tenure before committing.')">Explore solution ↗</button></div>
+  <div class="product"><div class="picon">🏡</div><div class="priority">Future goal</div><h3>Home planning</h3><p>Build savings and a realistic budget before considering a future home loan.</p><button onclick="showProduct('Home goal','Rahul can begin by estimating a future down payment, keeping an emergency reserve and reviewing affordability as his income and goals evolve.')">Explore solution ↗</button></div>
+ </div>
+ <div class="notice"><b>Important:</b> This is an educational project, not an official ICICI Bank offer or financial recommendation. Product names and features are illustrative; verify current details, suitability and eligibility through official ICICI Bank channels. Investments can lose value; loans and credit cards create repayment obligations.</div>
+</section>
+<section class="section" id="conversation">
+ <div class="section-head"><div><div class="kicker">06 / Relationship manager demo</div><h2>Start with a conversation</h2><p class="sub">Choose a question to see how a customer-first ICICI Bank PO conversation could progress.</p></div></div>
+ <div class="grid grid-2">
+  <div class="card"><div class="kicker">Customer interaction simulator</div><h3 style="margin-top:8px">Rahul meets the Bank PO</h3><div class="chatbox" id="chat"><div class="bubble bank">Welcome, Rahul! Congratulations on your first job. What would you most like to achieve with your salary?</div><div class="bubble customer">I want to save regularly, buy a bike and become financially independent.</div><div class="bubble bank">That's a great start. Let's understand your monthly commitments and create a practical plan before exploring products.</div></div><div class="chat-controls"><button onclick="chatStep(1)">I want to save</button><button onclick="chatStep(2)">I want a bike</button><button onclick="chatStep(3)">I want to invest</button><button onclick="chatStep(4)">I need digital banking</button></div></div>
+  <div class="card"><div class="kicker">The PO's approach</div><h3 style="margin-top:8px">Understand → Recommend → Review</h3>
+   <div class="goal"><span>1. Discover needs</span><strong>Ask & listen</strong></div><div class="goal"><span>2. Understand cash flow</span><strong>Income & expenses</strong></div><div class="goal"><span>3. Explain choices</span><strong>Benefits & risks</strong></div><div class="goal"><span>4. Check suitability</span><strong>Terms & eligibility</strong></div><div class="goal"><span>5. Build relationship</span><strong>Follow up</strong></div>
+   <p class="label" style="line-height:1.7;margin-top:16px">The best recommendation is not the one with the most products. It is the one that genuinely fits the customer's needs and ability to pay.</p>
+  </div>
+ </div>
+</section>
+<section class="section">
+ <div class="card" style="background:linear-gradient(120deg,#fff8e8,#fff);border-color:#f5dfad;text-align:center;padding:30px">
+  <div style="font-size:35px">🌱</div><div class="kicker">The big idea</div><h2 style="margin:8px">Your financial partner at every stage of life.</h2><p class="sub" style="margin:0 auto">A first salary is more than income. It is the beginning of financial confidence, better habits and future possibilities.</p>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="brand" style="justify-content:center"><div class="brandmark">i</div><div>EARLY EARNERS<small>CUSTOMER 360° PROJECT</small></div></div><p>Created as an educational demonstration project.<br>ICICI Bank name is used only to describe the project scenario; this is not an official bank website.</p></footer>
+<div class="toast" id="toast"></div>
+<script>
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+const ids=['income','essentials','lifestyle','other'];
+function updatePlan(){
+ const vals=ids.map(id=>+document.getElementById(id).value),[income,ess,life,other]=vals;
+ document.getElementById('incomeOut').textContent=fmt(income);document.getElementById('essOut').textContent=fmt(ess);document.getElementById('lifeOut').textContent=fmt(life);document.getElementById('otherOut').textContent=fmt(other);
+ const left=income-ess-life-other;document.getElementById('remaining').textContent=fmt(left);
+ const pct=v=>Math.max(0,Math.min(100,v/income*100));
+ document.getElementById('essBar').style.width=pct(ess)+'%';document.getElementById('lifeBar').style.width=pct(life)+'%';document.getElementById('otherBar').style.width=pct(other)+'%';document.getElementById('saveBar').style.width=pct(Math.max(0,left))+'%';
+ const status=document.getElementById('status'),msg=document.getElementById('plannerMessage');
+ if(left<0){status.textContent='Expenses exceed income';status.style.background='#fff0ef';status.style.color='#b53b31';msg.textContent='This plan is over budget by '+fmt(-left)+'. Review flexible spending or adjust the plan before taking on new commitments.'}
+ else if(left<5000){status.textContent='Below ₹5,000 savings goal';status.style.background='#fff7e6';status.style.color='#8a5a00';msg.textContent='You have '+fmt(left)+' remaining. Rahul may need to review spending to reach the ₹5,000 monthly savings goal.'}
+ else{status.textContent='On track with ₹5,000 savings goal';status.style.background='#e9f7f0';status.style.color='#14734f';msg.textContent='Your plan leaves '+fmt(left)+'. This meets Rahul’s stated ₹5,000 monthly savings target.'}
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',updatePlan));
+function resetPlan(){document.getElementById('income').value=35000;document.getElementById('essentials').value=20000;document.getElementById('lifestyle').value=7000;document.getElementById('other').value=3000;updatePlan()}
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function showProduct(title,description){alert(title+'\\n\\n'+description)}
+const replies={
+1:['Rahul: I want to save ₹5,000 every month.','PO: Let’s first set aside an emergency reserve. We can compare a recurring deposit or a goal-based savings option, including flexibility and applicable terms.'],
+2:['Rahul: I hope to buy a bike soon.','PO: Let’s estimate the on-road price, down payment and a comfortable EMI. We can review loan options only after checking your budget and eligibility.'],
+3:['Rahul: I want to start investing.','PO: First let’s understand your emergency savings, time horizon and risk comfort. Then we can explain investment choices such as mutual funds and the possibility of losses.'],
+4:['Rahul: I prefer managing money on my phone.','PO: We can show you the bank’s official digital banking facilities, UPI and secure payment practices. Never share your OTP, PIN or password.']
+};
+function chatStep(n){const chat=document.getElementById('chat');const [a,b]=replies[n];chat.insertAdjacentHTML('beforeend','<div class="bubble customer">'+a+'</div><div class="bubble bank">'+b+'</div>');chat.scrollTop=chat.scrollHeight}
+updatePlan();
+</script>
+</body>
+</html>
